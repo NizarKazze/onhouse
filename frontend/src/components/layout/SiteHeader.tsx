@@ -81,7 +81,7 @@ export function SiteHeader() {
           </button>
 
           <SectionLink
-            href="/#contact"
+            href="/#next"
             className="onh-btn-solid px-[18px] py-[12px] text-[11px] tracking-[0.2em] max-[480px]:px-[3vw] max-[480px]:py-[10px] max-[480px]:text-[clamp(9px,2.7vw,11px)] max-[480px]:tracking-[0.12em]"
           >
             {t.tickets}
