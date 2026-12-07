@@ -51,10 +51,13 @@ export function NextEvent({ event }: { event: Event | null }) {
           style={{
             gridTemplateColumns: narrow
               ? "1fr"
-              : "minmax(0,0.85fr) minmax(0,1.15fr)",
+              : "minmax(0,1.1fr) minmax(0,0.9fr)",
           }}
         >
-          <div className="relative self-center overflow-hidden bg-onh-panel [aspect-ratio:16/9]">
+          {/* The 16:9 spacer sets the row height; the image then fills the
+              whole cell, so it always matches the text column's height. */}
+          <div className="relative overflow-hidden bg-onh-panel">
+            <div className="[aspect-ratio:16/9]" />
             <div className="absolute inset-0">
               <ImageSlot
                 src={event.image}
@@ -68,29 +71,28 @@ export function NextEvent({ event }: { event: Event | null }) {
             </div>
           </div>
 
-          <div className="flex flex-col justify-center gap-[clamp(20px,2.4vw,32px)]">
+          <div
+            className={`flex flex-col gap-[clamp(16px,1.6vw,24px)] ${narrow ? "" : "justify-between"}`}
+          >
             <div>
-              <div className="font-display text-[clamp(64px,12vw,168px)] leading-[0.82] tracking-[0.01em]">
+              <div
+                className={`font-display leading-[0.82] tracking-[0.01em] ${narrow ? "text-[clamp(64px,12vw,168px)]" : "text-[clamp(52px,5.6vw,104px)]"}`}
+              >
                 {event.title}
               </div>
-              <div className="mt-[clamp(16px,2vw,26px)] text-[clamp(18px,2.4vw,34px)] font-light tracking-[0.06em] uppercase">
+              <div className="mt-[clamp(10px,1.2vw,18px)] text-[clamp(16px,1.7vw,26px)] font-light tracking-[0.06em] uppercase">
                 {event.city}
               </div>
             </div>
 
-            <div
-              className="grid gap-px bg-[var(--onh-line)]"
-              style={{
-                gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))",
-              }}
-            >
-              <MetaCell label={t.date} value={event.date} />
-              <MetaCell label={t.venue} value={event.venue} />
-              <MetaCell label={t.time} value={event.doors} />
-              <MetaCell label={t.lineup} value={event.lineup} />
+            <div className="grid grid-cols-2 gap-px bg-[var(--onh-line)]">
+              <MetaCell compact label={t.date} value={event.date} />
+              <MetaCell compact label={t.venue} value={event.venue} />
+              <MetaCell compact label={t.time} value={event.doors} />
+              <MetaCell compact label={t.lineup} value={event.lineup} />
             </div>
 
-            <div className="onh-btn-row mt-[clamp(2px,0.4vw,6px)]">
+            <div className="onh-btn-row">
               <TicketLink
                 href={event.ticketUrl}
                 className="onh-btn-solid onh-btn-cta [--onh-btn-px:30px]"

@@ -81,10 +81,6 @@ export type Dictionary = {
   radioVolume: string;
   radioNowPlaying: string;
   radioError: string;
-  radioArchive: string;
-  radioArchiveSub: string;
-  radioArchiveEmpty: string;
-  radioListenEpisode: string;
   contactKicker: string;
   contactTitle: string;
   contactBody: string;
@@ -220,11 +216,6 @@ export const copy: Record<Locale, Dictionary> = {
     radioVolume: "VOLUME",
     radioNowPlaying: "NOW PLAYING",
     radioError: "The stream is not responding right now. Try again in a moment.",
-    radioArchive: "ARCHIVE",
-    radioArchiveSub: "PAST SHOWS",
-    radioArchiveEmpty:
-      "Every ONHOUSE show on Pure Ibiza Radio will be uploaded here after it airs.",
-    radioListenEpisode: "Listen to",
     contactKicker: "CONTACT",
     contactTitle: "BOOKINGS, COLLABORATIONS, NIGHTS.",
     contactBody:
@@ -361,11 +352,6 @@ export const copy: Record<Locale, Dictionary> = {
     radioVolume: "VOLUMEN",
     radioNowPlaying: "SONANDO",
     radioError: "El stream no responde ahora mismo. Inténtalo de nuevo en un momento.",
-    radioArchive: "ARCHIVO",
-    radioArchiveSub: "PROGRAMAS ANTERIORES",
-    radioArchiveEmpty:
-      "Cada programa de ONHOUSE en Pure Ibiza Radio se subirá aquí después de emitirse.",
-    radioListenEpisode: "Escuchar",
     contactKicker: "CONTACTO",
     contactTitle: "BOOKINGS, COLABORACIONES, NOCHES.",
     contactBody:

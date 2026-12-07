@@ -16,19 +16,39 @@ function AboutDesktop() {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="bg-onh-bone text-onh-black">
+    <section
+      id="about"
+      className="onh-gutter-x bg-onh-bone py-[clamp(72px,9vw,150px)] text-onh-black"
+    >
       <div
-        className="onh-shell grid"
+        className="onh-shell grid items-center"
         style={{ gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)" }}
       >
-        <div className="relative min-h-[clamp(340px,50vw,720px)]">
-          <div className="absolute inset-0 grayscale contrast-[1.1]">
-            <ImageSlot id="onh-about" sizes="(max-width: 900px) 100vw, 50vw" />
-          </div>
+        {/* Irregular pair: a wide photograph top-left and a portrait one
+            dropped lower right, overlapping its corner. All positions are in
+            % of the box, so the composition holds at every width. */}
+        <div className="relative [aspect-ratio:1/0.94]">
+          <Reveal
+            from="translateY(24px)"
+            className="absolute top-0 left-0 w-[82%] overflow-hidden bg-onh-panel [aspect-ratio:3/2]"
+          >
+            <div className="absolute inset-0 grayscale contrast-[1.1]">
+              <ImageSlot id="onh-about" sizes="40vw" />
+            </div>
+          </Reveal>
+          <Reveal
+            delay={0.12}
+            from="translateY(40px)"
+            className="absolute top-[40%] right-0 w-[42%] overflow-hidden border-[clamp(6px,0.7vw,10px)] border-onh-bone bg-onh-panel [aspect-ratio:3/4]"
+          >
+            <div className="absolute inset-0 grayscale contrast-[1.1]">
+              <ImageSlot id="onh-about-2" sizes="22vw" />
+            </div>
+          </Reveal>
         </div>
 
         <div
-          className="grid content-center gap-[clamp(20px,3vw,52px)] px-[clamp(20px,4vw,72px)] pt-[clamp(44px,6vw,104px)] pb-[clamp(40px,5vw,88px)]"
+          className="grid content-center gap-[clamp(20px,3vw,52px)] pl-[clamp(28px,4vw,72px)]"
           style={{ gridTemplateColumns: "minmax(0,.62fr) minmax(0,1fr)" }}
         >
           <div className="onh-kicker col-span-full text-onh-black">

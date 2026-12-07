@@ -49,6 +49,11 @@ export const imageSlots: Record<string, Slot> = {
     caption: "Documentary crowd or booth photograph",
     alt: "ONHOUSE crowd photographed from the booth",
   },
+  "onh-about-2": {
+    src: "/images/ONHOUSE_7.webp",
+    caption: "Second photograph — DJ from behind, crowd beyond the booth",
+    alt: "A DJ seen from behind the booth, facing a packed dancefloor",
+  },
   "onh-sound": {
     src: "/images/ONHOUSE_6.webp",
     caption: "Booth photograph — hands on the decks",

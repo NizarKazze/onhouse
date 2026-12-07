@@ -55,6 +55,18 @@ export function AboutMobile() {
         </div>
       </Reveal>
 
+      {/* Second photograph, pulled up over the first one's bottom-left
+          corner; the right corner keeps the mark. */}
+      <Reveal
+        delay={0.12}
+        from="translateY(32px)"
+        className="relative z-[1] -mt-[22%] ml-[8%] w-[46%] overflow-hidden border-[6px] border-onh-bone bg-onh-panel [aspect-ratio:3/4]"
+      >
+        <div className="absolute inset-0 grayscale contrast-[1.1]">
+          <ImageSlot id="onh-about-2" sizes="46vw" />
+        </div>
+      </Reveal>
+
       <div
         className="mt-[clamp(28px,8vw,40px)] border-t border-[rgba(10,10,10,.3)] pt-[16px] text-[clamp(18px,5.2vw,23px)] font-extrabold tracking-[-0.01em] uppercase"
         style={{ textWrap: "balance" }}

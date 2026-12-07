@@ -41,46 +41,6 @@ function InfoCell({ label, children }: { label: string; children: React.ReactNod
   );
 }
 
-function EpisodeList() {
-  const { t } = useLanguage();
-
-  if (radio.episodes.length === 0) {
-    return (
-      <p className={`m-0 border-b ${RULE} py-[22px] text-[15px] leading-[1.6] text-[rgba(242,240,238,.6)]`}>
-        {t.radioArchiveEmpty}
-      </p>
-    );
-  }
-
-  return (
-    <ul className="m-0 list-none p-0">
-      {radio.episodes.map((episode) => (
-        <li
-          key={episode.number}
-          className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-[clamp(14px,2vw,24px)] border-b ${RULE} py-[18px]`}
-        >
-          <span className="onh-kicker text-[rgba(242,240,238,.6)]">EP.{episode.number}</span>
-          <div className="flex min-w-0 flex-col gap-[4px]">
-            <span className="truncate text-[clamp(16px,1.4vw,20px)] font-bold tracking-[-0.01em] uppercase">
-              {episode.title}
-            </span>
-            <span className="onh-meta-label">{episode.date}</span>
-          </div>
-          <a
-            href={episode.href}
-            target="_blank"
-            rel="noopener"
-            aria-label={`${t.radioListenEpisode} ${episode.title}`}
-            className="flex size-[48px] items-center justify-center border border-[rgba(242,240,238,.35)] text-[18px] transition-colors duration-300 hover:border-onh-bone hover:bg-onh-bone hover:text-onh-black"
-          >
-            ↗
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function Radio() {
   const { t, lang } = useLanguage();
   const { status, onAir, volume, setVolume } = useRadioWithStatus();
@@ -159,16 +119,6 @@ export function Radio() {
             >
               PUREIBIZARADIO.COM ↗
             </a>
-          </div>
-
-          <div className="flex flex-col">
-            <Reveal className="flex items-baseline justify-between gap-[16px] border-b border-onh-bone pb-[14px]">
-              <h3 className="m-0 text-[clamp(26px,2.4vw,34px)] font-extrabold tracking-[-0.02em] uppercase">
-                {t.radioArchive}
-              </h3>
-              <span className="onh-meta-label">{t.radioArchiveSub}</span>
-            </Reveal>
-            <EpisodeList />
           </div>
         </div>
       </div>

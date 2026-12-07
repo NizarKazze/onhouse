@@ -29,21 +29,7 @@ export const radio = {
     end: "19:00",
     label: { en: "FRIDAYS · 18:00–19:00", es: "VIERNES · 18:00–19:00" },
   },
-  /**
-   * Past shows, newest first, each linking to wherever it is uploaded
-   * (SoundCloud, Mixcloud…). Empty until the first show airs.
-   */
-  episodes: [] as RadioEpisode[],
 } as const;
-
-export type RadioEpisode = {
-  /** "001", "002"… */
-  number: string;
-  title: string;
-  /** As it should read, e.g. "07/11/2026". */
-  date: string;
-  href: string;
-};
 
 export type RadioStatus = {
   live: boolean;
